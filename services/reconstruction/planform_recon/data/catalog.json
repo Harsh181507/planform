@@ -1,0 +1,3666 @@
+[
+ {
+  "id": "sofa-3",
+  "name": "Three-seat sofa",
+  "category": "seating",
+  "collision": "box",
+  "size": {
+   "width": 2.1,
+   "height": 0.8,
+   "depth": 0.92
+  },
+  "minSize": {
+   "width": 1.05,
+   "height": 0.4,
+   "depth": 0.46
+  },
+  "maxSize": {
+   "width": 4.2,
+   "height": 1.6,
+   "depth": 1.84
+  },
+  "slots": {
+   "fabric": {
+    "label": "Fabric",
+    "color": "#8c8f88",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.46,
+      0.06,
+      -0.46
+     ],
+     "size": [
+      0.03,
+      0.12,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.46,
+      0.06,
+      -0.46
+     ],
+     "size": [
+      0.03,
+      0.12,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.46,
+      0.06,
+      0.46
+     ],
+     "size": [
+      0.03,
+      0.12,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.46,
+      0.06,
+      0.46
+     ],
+     "size": [
+      0.03,
+      0.12,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      1,
+      0.36,
+      1
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.72,
+      -0.38
+     ],
+     "size": [
+      1,
+      0.56,
+      0.24
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.455,
+      0.5,
+      0.06
+     ],
+     "size": [
+      0.09,
+      0.34,
+      0.88
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.455,
+      0.5,
+      0.06
+     ],
+     "size": [
+      0.09,
+      0.34,
+      0.88
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.272,
+      0.52,
+      0.1
+     ],
+     "size": [
+      0.262,
+      0.1,
+      0.76
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.52,
+      0.1
+     ],
+     "size": [
+      0.262,
+      0.1,
+      0.76
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.272,
+      0.52,
+      0.1
+     ],
+     "size": [
+      0.262,
+      0.1,
+      0.76
+     ],
+     "slot": "fabric"
+    }
+   ]
+  }
+ },
+ {
+  "id": "armchair",
+  "name": "Armchair",
+  "category": "seating",
+  "collision": "box",
+  "size": {
+   "width": 0.85,
+   "height": 0.82,
+   "depth": 0.85
+  },
+  "minSize": {
+   "width": 0.425,
+   "height": 0.41,
+   "depth": 0.425
+  },
+  "maxSize": {
+   "width": 1.7,
+   "height": 1.64,
+   "depth": 1.7
+  },
+  "slots": {
+   "fabric": {
+    "label": "Fabric",
+    "color": "#8c8f88",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.44,
+      0.07,
+      -0.44
+     ],
+     "size": [
+      0.06,
+      0.14,
+      0.06
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.44,
+      0.07,
+      -0.44
+     ],
+     "size": [
+      0.06,
+      0.14,
+      0.06
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.44,
+      0.07,
+      0.44
+     ],
+     "size": [
+      0.06,
+      0.14,
+      0.06
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.44,
+      0.07,
+      0.44
+     ],
+     "size": [
+      0.06,
+      0.14,
+      0.06
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.33,
+      0
+     ],
+     "size": [
+      1,
+      0.38,
+      1
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.74,
+      -0.38
+     ],
+     "size": [
+      1,
+      0.52,
+      0.24
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.42,
+      0.56,
+      0.06
+     ],
+     "size": [
+      0.16,
+      0.2,
+      0.88
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.42,
+      0.56,
+      0.06
+     ],
+     "size": [
+      0.16,
+      0.2,
+      0.88
+     ],
+     "slot": "fabric"
+    }
+   ]
+  }
+ },
+ {
+  "id": "chair",
+  "name": "Dining chair",
+  "category": "seating",
+  "collision": "box",
+  "size": {
+   "width": 0.46,
+   "height": 0.86,
+   "depth": 0.5
+  },
+  "minSize": {
+   "width": 0.23,
+   "height": 0.43,
+   "depth": 0.25
+  },
+  "maxSize": {
+   "width": 0.92,
+   "height": 1.72,
+   "depth": 1
+  },
+  "slots": {
+   "seat": {
+    "label": "Fabric",
+    "color": "#8c8f88",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "frame": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.44,
+      0.25,
+      -0.44
+     ],
+     "size": [
+      0.09,
+      0.5,
+      0.09
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.44,
+      0.25,
+      -0.44
+     ],
+     "size": [
+      0.09,
+      0.5,
+      0.09
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.44,
+      0.25,
+      0.44
+     ],
+     "size": [
+      0.09,
+      0.5,
+      0.09
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.44,
+      0.25,
+      0.44
+     ],
+     "size": [
+      0.09,
+      0.5,
+      0.09
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.53,
+      0
+     ],
+     "size": [
+      1,
+      0.07,
+      1
+     ],
+     "slot": "seat"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.78,
+      -0.45
+     ],
+     "size": [
+      0.96,
+      0.44,
+      0.08
+     ],
+     "slot": "frame"
+    }
+   ]
+  }
+ },
+ {
+  "id": "office-chair",
+  "name": "Office chair",
+  "category": "seating",
+  "collision": "box",
+  "size": {
+   "width": 0.62,
+   "height": 1.1,
+   "depth": 0.62
+  },
+  "minSize": {
+   "width": 0.31,
+   "height": 0.55,
+   "depth": 0.31
+  },
+  "maxSize": {
+   "width": 1.24,
+   "height": 2.2,
+   "depth": 1.24
+  },
+  "slots": {
+   "seat": {
+    "label": "Fabric",
+    "color": "#3b4146",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "base": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.02,
+      0
+     ],
+     "size": [
+      0.95,
+      0.04,
+      0.95
+     ],
+     "slot": "base"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.22,
+      0
+     ],
+     "size": [
+      0.1,
+      0.36,
+      0.1
+     ],
+     "slot": "base"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.44,
+      0.04
+     ],
+     "size": [
+      0.86,
+      0.08,
+      0.84
+     ],
+     "slot": "seat"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.75,
+      -0.36
+     ],
+     "size": [
+      0.8,
+      0.5,
+      0.12
+     ],
+     "slot": "seat"
+    }
+   ]
+  }
+ },
+ {
+  "id": "coffee-table",
+  "name": "Coffee table",
+  "category": "table",
+  "collision": "box",
+  "size": {
+   "width": 1.1,
+   "height": 0.4,
+   "depth": 0.6
+  },
+  "minSize": {
+   "width": 0.55,
+   "height": 0.2,
+   "depth": 0.3
+  },
+  "maxSize": {
+   "width": 2.2,
+   "height": 0.8,
+   "depth": 1.2
+  },
+  "slots": {
+   "top": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.45,
+      0.45,
+      -0.45
+     ],
+     "size": [
+      0.05,
+      0.9,
+      0.05
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.45,
+      0.45,
+      -0.45
+     ],
+     "size": [
+      0.05,
+      0.9,
+      0.05
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.45,
+      0.45,
+      0.45
+     ],
+     "size": [
+      0.05,
+      0.9,
+      0.05
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.45,
+      0.45,
+      0.45
+     ],
+     "size": [
+      0.05,
+      0.9,
+      0.05
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.95,
+      0
+     ],
+     "size": [
+      1,
+      0.1,
+      1
+     ],
+     "slot": "top"
+    }
+   ]
+  }
+ },
+ {
+  "id": "dining-table",
+  "name": "Dining table",
+  "category": "table",
+  "collision": "box",
+  "size": {
+   "width": 1.8,
+   "height": 0.75,
+   "depth": 0.9
+  },
+  "minSize": {
+   "width": 0.9,
+   "height": 0.375,
+   "depth": 0.45
+  },
+  "maxSize": {
+   "width": 3.6,
+   "height": 1.5,
+   "depth": 1.8
+  },
+  "slots": {
+   "top": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.45,
+      0.47,
+      -0.45
+     ],
+     "size": [
+      0.045,
+      0.94,
+      0.045
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.45,
+      0.47,
+      -0.45
+     ],
+     "size": [
+      0.045,
+      0.94,
+      0.045
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.45,
+      0.47,
+      0.45
+     ],
+     "size": [
+      0.045,
+      0.94,
+      0.045
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.45,
+      0.47,
+      0.45
+     ],
+     "size": [
+      0.045,
+      0.94,
+      0.045
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.97,
+      0
+     ],
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "slot": "top"
+    }
+   ]
+  }
+ },
+ {
+  "id": "desk",
+  "name": "Desk",
+  "category": "table",
+  "collision": "box",
+  "size": {
+   "width": 1.4,
+   "height": 0.74,
+   "depth": 0.7
+  },
+  "minSize": {
+   "width": 0.7,
+   "height": 0.37,
+   "depth": 0.35
+  },
+  "maxSize": {
+   "width": 2.8,
+   "height": 1.48,
+   "depth": 1.4
+  },
+  "slots": {
+   "top": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.46,
+      0.475,
+      -0.46
+     ],
+     "size": [
+      0.04,
+      0.95,
+      0.04
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.46,
+      0.475,
+      -0.46
+     ],
+     "size": [
+      0.04,
+      0.95,
+      0.04
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.46,
+      0.475,
+      0.46
+     ],
+     "size": [
+      0.04,
+      0.95,
+      0.04
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.46,
+      0.475,
+      0.46
+     ],
+     "size": [
+      0.04,
+      0.95,
+      0.04
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.975,
+      0
+     ],
+     "size": [
+      1,
+      0.05,
+      1
+     ],
+     "slot": "top"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.32,
+      0.8,
+      0
+     ],
+     "size": [
+      0.3,
+      0.26,
+      0.85
+     ],
+     "slot": "top"
+    }
+   ]
+  }
+ },
+ {
+  "id": "bed-king",
+  "name": "King bed",
+  "category": "bed",
+  "collision": "box",
+  "size": {
+   "width": 1.9,
+   "height": 1,
+   "depth": 2.1
+  },
+  "minSize": {
+   "width": 0.95,
+   "height": 0.5,
+   "depth": 1.05
+  },
+  "maxSize": {
+   "width": 3.8,
+   "height": 2,
+   "depth": 4.2
+  },
+  "slots": {
+   "frame": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "linen": {
+    "label": "Linen",
+    "color": "#ece7dc",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "cover": {
+    "label": "Cover",
+    "color": "#6f7a80",
+    "roughness": 0.95,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      -0.475
+     ],
+     "size": [
+      1,
+      1,
+      0.05
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.16,
+      0.02
+     ],
+     "size": [
+      1,
+      0.2,
+      0.96
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.38,
+      0.02
+     ],
+     "size": [
+      0.97,
+      0.26,
+      0.93
+     ],
+     "slot": "linen"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.49,
+      0.2
+     ],
+     "size": [
+      0.985,
+      0.09,
+      0.6
+     ],
+     "slot": "cover"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.24,
+      0.56,
+      -0.34
+     ],
+     "size": [
+      0.4,
+      0.12,
+      0.18
+     ],
+     "slot": "linen"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.24,
+      0.56,
+      -0.34
+     ],
+     "size": [
+      0.4,
+      0.12,
+      0.18
+     ],
+     "slot": "linen"
+    }
+   ]
+  }
+ },
+ {
+  "id": "bed-single",
+  "name": "Single bed",
+  "category": "bed",
+  "collision": "box",
+  "size": {
+   "width": 1,
+   "height": 0.9,
+   "depth": 2.05
+  },
+  "minSize": {
+   "width": 0.5,
+   "height": 0.45,
+   "depth": 1.025
+  },
+  "maxSize": {
+   "width": 2,
+   "height": 1.8,
+   "depth": 4.1
+  },
+  "slots": {
+   "frame": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "linen": {
+    "label": "Linen",
+    "color": "#ece7dc",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "cover": {
+    "label": "Cover",
+    "color": "#7d8577",
+    "roughness": 0.95,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      -0.475
+     ],
+     "size": [
+      1,
+      1,
+      0.05
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.18,
+      0.02
+     ],
+     "size": [
+      1,
+      0.22,
+      0.96
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.42,
+      0.02
+     ],
+     "size": [
+      0.96,
+      0.28,
+      0.93
+     ],
+     "slot": "linen"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.55,
+      0.2
+     ],
+     "size": [
+      0.98,
+      0.08,
+      0.6
+     ],
+     "slot": "cover"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.62,
+      -0.34
+     ],
+     "size": [
+      0.7,
+      0.13,
+      0.18
+     ],
+     "slot": "linen"
+    }
+   ]
+  }
+ },
+ {
+  "id": "nightstand",
+  "name": "Nightstand",
+  "category": "storage",
+  "collision": "box",
+  "size": {
+   "width": 0.45,
+   "height": 0.5,
+   "depth": 0.4
+  },
+  "minSize": {
+   "width": 0.225,
+   "height": 0.25,
+   "depth": 0.2
+  },
+  "maxSize": {
+   "width": 0.9,
+   "height": 1,
+   "depth": 0.8
+  },
+  "slots": {
+   "body": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "handle": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.72,
+      0.51
+     ],
+     "size": [
+      0.3,
+      0.03,
+      0.03
+     ],
+     "slot": "handle"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.3,
+      0.51
+     ],
+     "size": [
+      0.3,
+      0.03,
+      0.03
+     ],
+     "slot": "handle"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wardrobe",
+  "name": "Wardrobe",
+  "category": "storage",
+  "collision": "box",
+  "size": {
+   "width": 1.6,
+   "height": 2.1,
+   "depth": 0.6
+  },
+  "minSize": {
+   "width": 0.8,
+   "height": 1.05,
+   "depth": 0.3
+  },
+  "maxSize": {
+   "width": 3.2,
+   "height": 4.2,
+   "depth": 1.2
+  },
+  "slots": {
+   "body": {
+    "label": "Body",
+    "color": "#eeece6",
+    "roughness": 0.5,
+    "metalness": 0
+   },
+   "handle": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      -0.02
+     ],
+     "size": [
+      1,
+      1,
+      0.96
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.25,
+      0.51,
+      0.47
+     ],
+     "size": [
+      0.488,
+      0.95,
+      0.05
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.25,
+      0.51,
+      0.47
+     ],
+     "size": [
+      0.488,
+      0.95,
+      0.05
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.04,
+      0.5,
+      0.505
+     ],
+     "size": [
+      0.012,
+      0.12,
+      0.02
+     ],
+     "slot": "handle"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.04,
+      0.5,
+      0.505
+     ],
+     "size": [
+      0.012,
+      0.12,
+      0.02
+     ],
+     "slot": "handle"
+    }
+   ]
+  }
+ },
+ {
+  "id": "bookshelf",
+  "name": "Bookshelf",
+  "category": "storage",
+  "collision": "box",
+  "size": {
+   "width": 0.9,
+   "height": 1.9,
+   "depth": 0.32
+  },
+  "minSize": {
+   "width": 0.45,
+   "height": 0.95,
+   "depth": 0.16
+  },
+  "maxSize": {
+   "width": 1.8,
+   "height": 3.8,
+   "depth": 0.64
+  },
+  "slots": {
+   "body": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.485,
+      0.5,
+      0
+     ],
+     "size": [
+      0.03,
+      1,
+      1
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.485,
+      0.5,
+      0
+     ],
+     "size": [
+      0.03,
+      1,
+      1
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      -0.48
+     ],
+     "size": [
+      0.94,
+      1,
+      0.04
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.01,
+      0.02
+     ],
+     "size": [
+      0.94,
+      0.02,
+      0.96
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.21,
+      0.02
+     ],
+     "size": [
+      0.94,
+      0.02,
+      0.96
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.41,
+      0.02
+     ],
+     "size": [
+      0.94,
+      0.02,
+      0.96
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.61,
+      0.02
+     ],
+     "size": [
+      0.94,
+      0.02,
+      0.96
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.81,
+      0.02
+     ],
+     "size": [
+      0.94,
+      0.02,
+      0.96
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.99,
+      0.02
+     ],
+     "size": [
+      0.94,
+      0.02,
+      0.96
+     ],
+     "slot": "body"
+    }
+   ]
+  }
+ },
+ {
+  "id": "tv-unit",
+  "name": "TV and unit",
+  "category": "storage",
+  "collision": "box",
+  "size": {
+   "width": 1.8,
+   "height": 1.2,
+   "depth": 0.42
+  },
+  "minSize": {
+   "width": 0.9,
+   "height": 0.6,
+   "depth": 0.21
+  },
+  "maxSize": {
+   "width": 3.6,
+   "height": 2.4,
+   "depth": 0.84
+  },
+  "slots": {
+   "body": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "screen": {
+    "label": "Screen",
+    "color": "#15181a",
+    "roughness": 0.25,
+    "metalness": 0.1
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "size": [
+      1,
+      0.34,
+      1
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.7,
+      -0.1
+     ],
+     "size": [
+      0.72,
+      0.56,
+      0.08
+     ],
+     "slot": "screen"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.38,
+      -0.1
+     ],
+     "size": [
+      0.2,
+      0.08,
+      0.3
+     ],
+     "slot": "screen"
+    }
+   ]
+  }
+ },
+ {
+  "id": "counter",
+  "name": "Kitchen counter",
+  "category": "appliance",
+  "collision": "box",
+  "size": {
+   "width": 1.2,
+   "height": 0.9,
+   "depth": 0.62
+  },
+  "minSize": {
+   "width": 0.6,
+   "height": 0.45,
+   "depth": 0.31
+  },
+  "maxSize": {
+   "width": 2.4,
+   "height": 1.8,
+   "depth": 1.24
+  },
+  "slots": {
+   "front": {
+    "label": "Body",
+    "color": "#eeece6",
+    "roughness": 0.5,
+    "metalness": 0
+   },
+   "top": {
+    "label": "Worktop",
+    "color": "#5d5f5e",
+    "roughness": 0.4,
+    "metalness": 0
+   },
+   "plinth": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.05,
+      -0.04
+     ],
+     "size": [
+      0.98,
+      0.1,
+      0.9
+     ],
+     "slot": "plinth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.52,
+      -0.01
+     ],
+     "size": [
+      1,
+      0.84,
+      0.96
+     ],
+     "slot": "front"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.97,
+      0
+     ],
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "slot": "top"
+    }
+   ]
+  }
+ },
+ {
+  "id": "fridge",
+  "name": "Fridge",
+  "category": "appliance",
+  "collision": "box",
+  "size": {
+   "width": 0.6,
+   "height": 1.85,
+   "depth": 0.65
+  },
+  "minSize": {
+   "width": 0.3,
+   "height": 0.925,
+   "depth": 0.325
+  },
+  "maxSize": {
+   "width": 1.2,
+   "height": 3.7,
+   "depth": 1.3
+  },
+  "slots": {
+   "body": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   },
+   "handle": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "size": [
+      1,
+      0.33,
+      0.98
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.67,
+      0
+     ],
+     "size": [
+      1,
+      0.655,
+      0.98
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.4,
+      0.5,
+      0.5
+     ],
+     "size": [
+      0.03,
+      0.2,
+      0.04
+     ],
+     "slot": "handle"
+    }
+   ]
+  }
+ },
+ {
+  "id": "toilet",
+  "name": "Toilet",
+  "category": "sanitary",
+  "collision": "box",
+  "size": {
+   "width": 0.38,
+   "height": 0.8,
+   "depth": 0.66
+  },
+  "minSize": {
+   "width": 0.19,
+   "height": 0.4,
+   "depth": 0.33
+  },
+  "maxSize": {
+   "width": 0.76,
+   "height": 1.6,
+   "depth": 1.32
+  },
+  "slots": {
+   "body": {
+    "label": "Body",
+    "color": "#eeece6",
+    "roughness": 0.5,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.72,
+      -0.4
+     ],
+     "size": [
+      1,
+      0.56,
+      0.2
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.25,
+      0.05
+     ],
+     "size": [
+      0.7,
+      0.5,
+      0.6
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.51,
+      0.14
+     ],
+     "size": [
+      0.95,
+      0.06,
+      0.7
+     ],
+     "slot": "body"
+    }
+   ]
+  }
+ },
+ {
+  "id": "basin",
+  "name": "Wash basin",
+  "category": "sanitary",
+  "collision": "box",
+  "size": {
+   "width": 0.6,
+   "height": 0.85,
+   "depth": 0.48
+  },
+  "minSize": {
+   "width": 0.3,
+   "height": 0.425,
+   "depth": 0.24
+  },
+  "maxSize": {
+   "width": 1.2,
+   "height": 1.7,
+   "depth": 0.96
+  },
+  "slots": {
+   "body": {
+    "label": "Body",
+    "color": "#eeece6",
+    "roughness": 0.5,
+    "metalness": 0
+   },
+   "cabinet": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.45,
+      -0.02
+     ],
+     "size": [
+      0.96,
+      0.8,
+      0.94
+     ],
+     "slot": "cabinet"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.94,
+      0
+     ],
+     "size": [
+      1,
+      0.12,
+      1
+     ],
+     "slot": "body"
+    }
+   ]
+  }
+ },
+ {
+  "id": "floor-lamp",
+  "name": "Floor lamp",
+  "category": "lighting",
+  "collision": "box",
+  "size": {
+   "width": 0.42,
+   "height": 1.6,
+   "depth": 0.42
+  },
+  "minSize": {
+   "width": 0.21,
+   "height": 0.8,
+   "depth": 0.21
+  },
+  "maxSize": {
+   "width": 0.84,
+   "height": 3.2,
+   "depth": 0.84
+  },
+  "slots": {
+   "stand": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "shade": {
+    "label": "Linen",
+    "color": "#ece7dc",
+    "roughness": 0.95,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "size": [
+      0.7,
+      0.02,
+      0.7
+     ],
+     "slot": "stand"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.42,
+      0
+     ],
+     "size": [
+      0.06,
+      0.82,
+      0.06
+     ],
+     "slot": "stand"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      1,
+      0.2,
+      1
+     ],
+     "slot": "shade"
+    }
+   ]
+  }
+ },
+ {
+  "id": "plant",
+  "name": "Potted plant",
+  "category": "plant",
+  "collision": "box",
+  "size": {
+   "width": 0.5,
+   "height": 1.1,
+   "depth": 0.5
+  },
+  "minSize": {
+   "width": 0.25,
+   "height": 0.55,
+   "depth": 0.25
+  },
+  "maxSize": {
+   "width": 1,
+   "height": 2.2,
+   "depth": 1
+  },
+  "slots": {
+   "pot": {
+    "label": "Pot",
+    "color": "#b5694a",
+    "roughness": 0.8,
+    "metalness": 0
+   },
+   "leaf": {
+    "label": "Leaves",
+    "color": "#4f7a4c",
+    "roughness": 0.9,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.14,
+      0
+     ],
+     "size": [
+      0.6,
+      0.28,
+      0.6
+     ],
+     "slot": "pot"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.46,
+      0
+     ],
+     "size": [
+      0.8,
+      0.36,
+      0.8
+     ],
+     "slot": "leaf"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0.04,
+      0.72,
+      -0.04
+     ],
+     "size": [
+      0.9,
+      0.24,
+      0.9
+     ],
+     "slot": "leaf"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      -0.02,
+      0.91,
+      0.04
+     ],
+     "size": [
+      0.55,
+      0.18,
+      0.55
+     ],
+     "slot": "leaf"
+    }
+   ]
+  }
+ },
+ {
+  "id": "sofa-l",
+  "name": "L-shaped sofa",
+  "category": "seating",
+  "collision": "box",
+  "size": {
+   "width": 2.7,
+   "height": 0.8,
+   "depth": 1.7
+  },
+  "minSize": {
+   "width": 1.35,
+   "height": 0.4,
+   "depth": 0.85
+  },
+  "maxSize": {
+   "width": 5.4,
+   "height": 1.6,
+   "depth": 3.4
+  },
+  "slots": {
+   "fabric": {
+    "label": "Fabric",
+    "color": "#8c8f88",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.47,
+      0.06,
+      -0.47
+     ],
+     "size": [
+      0.025,
+      0.12,
+      0.025
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.47,
+      0.06,
+      -0.47
+     ],
+     "size": [
+      0.025,
+      0.12,
+      0.025
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.47,
+      0.06,
+      0.47
+     ],
+     "size": [
+      0.025,
+      0.12,
+      0.025
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.47,
+      0.06,
+      0.47
+     ],
+     "size": [
+      0.025,
+      0.12,
+      0.025
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.3,
+      -0.23
+     ],
+     "size": [
+      1,
+      0.36,
+      0.54
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.72,
+      -0.44
+     ],
+     "size": [
+      1,
+      0.56,
+      0.12
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.32,
+      0.3,
+      0.27
+     ],
+     "size": [
+      0.36,
+      0.36,
+      0.46
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.47,
+      0.5,
+      -0.2
+     ],
+     "size": [
+      0.06,
+      0.34,
+      0.5
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.47,
+      0.62,
+      0.06
+     ],
+     "size": [
+      0.06,
+      0.4,
+      0.88
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.3,
+      0.52,
+      -0.16
+     ],
+     "size": [
+      0.27,
+      0.1,
+      0.4
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.02,
+      0.52,
+      -0.16
+     ],
+     "size": [
+      0.27,
+      0.1,
+      0.4
+     ],
+     "slot": "fabric"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.29,
+      0.52,
+      0.06
+     ],
+     "size": [
+      0.3,
+      0.1,
+      0.84
+     ],
+     "slot": "fabric"
+    }
+   ]
+  }
+ },
+ {
+  "id": "bar-stool",
+  "name": "Bar stool",
+  "category": "seating",
+  "collision": "box",
+  "size": {
+   "width": 0.42,
+   "height": 0.95,
+   "depth": 0.42
+  },
+  "minSize": {
+   "width": 0.21,
+   "height": 0.475,
+   "depth": 0.21
+  },
+  "maxSize": {
+   "width": 0.84,
+   "height": 1.9,
+   "depth": 0.84
+  },
+  "slots": {
+   "seat": {
+    "label": "Fabric",
+    "color": "#8c8f88",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.4,
+      0.35,
+      -0.4
+     ],
+     "size": [
+      0.07,
+      0.7,
+      0.07
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.4,
+      0.35,
+      -0.4
+     ],
+     "size": [
+      0.07,
+      0.7,
+      0.07
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.4,
+      0.35,
+      0.4
+     ],
+     "size": [
+      0.07,
+      0.7,
+      0.07
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.4,
+      0.35,
+      0.4
+     ],
+     "size": [
+      0.07,
+      0.7,
+      0.07
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.74,
+      0
+     ],
+     "size": [
+      0.95,
+      0.08,
+      0.95
+     ],
+     "slot": "seat"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.9,
+      -0.42
+     ],
+     "size": [
+      0.9,
+      0.2,
+      0.1
+     ],
+     "slot": "seat"
+    }
+   ]
+  }
+ },
+ {
+  "id": "side-table",
+  "name": "Side table",
+  "category": "table",
+  "collision": "box",
+  "size": {
+   "width": 0.45,
+   "height": 0.55,
+   "depth": 0.45
+  },
+  "minSize": {
+   "width": 0.225,
+   "height": 0.275,
+   "depth": 0.225
+  },
+  "maxSize": {
+   "width": 0.9,
+   "height": 1.1,
+   "depth": 0.9
+  },
+  "slots": {
+   "top": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "legs": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.96,
+      0
+     ],
+     "size": [
+      1,
+      0.08,
+      1
+     ],
+     "slot": "top"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.48,
+      0
+     ],
+     "size": [
+      0.1,
+      0.92,
+      0.1
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.02,
+      0
+     ],
+     "size": [
+      0.7,
+      0.04,
+      0.7
+     ],
+     "slot": "legs"
+    }
+   ]
+  }
+ },
+ {
+  "id": "sideboard",
+  "name": "Sideboard",
+  "category": "storage",
+  "collision": "box",
+  "size": {
+   "width": 1.6,
+   "height": 0.8,
+   "depth": 0.45
+  },
+  "minSize": {
+   "width": 0.8,
+   "height": 0.4,
+   "depth": 0.225
+  },
+  "maxSize": {
+   "width": 3.2,
+   "height": 1.6,
+   "depth": 0.9
+  },
+  "slots": {
+   "body": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "handle": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   },
+   "legs": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      -0.45,
+      0.09,
+      -0.45
+     ],
+     "size": [
+      0.03,
+      0.18,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.45,
+      0.09,
+      -0.45
+     ],
+     "size": [
+      0.03,
+      0.18,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.45,
+      0.09,
+      0.45
+     ],
+     "size": [
+      0.03,
+      0.18,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.45,
+      0.09,
+      0.45
+     ],
+     "size": [
+      0.03,
+      0.18,
+      0.03
+     ],
+     "slot": "legs"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.58,
+      0
+     ],
+     "size": [
+      1,
+      0.82,
+      0.98
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.25,
+      0.62,
+      0.5
+     ],
+     "size": [
+      0.2,
+      0.02,
+      0.03
+     ],
+     "slot": "handle"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.25,
+      0.62,
+      0.5
+     ],
+     "size": [
+      0.2,
+      0.02,
+      0.03
+     ],
+     "slot": "handle"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wall-cabinet",
+  "name": "Wall cabinet",
+  "category": "appliance",
+  "collision": "box",
+  "size": {
+   "width": 1.2,
+   "height": 0.7,
+   "depth": 0.35
+  },
+  "minSize": {
+   "width": 0.6,
+   "height": 0.35,
+   "depth": 0.175
+  },
+  "maxSize": {
+   "width": 2.4,
+   "height": 1.4,
+   "depth": 0.7
+  },
+  "slots": {
+   "front": {
+    "label": "Body",
+    "color": "#eeece6",
+    "roughness": 0.5,
+    "metalness": 0
+   },
+   "handle": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      0.98
+     ],
+     "slot": "front"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.04,
+      0.5
+     ],
+     "size": [
+      0.3,
+      0.03,
+      0.03
+     ],
+     "slot": "handle"
+    }
+   ]
+  }
+ },
+ {
+  "id": "kitchen-island",
+  "name": "Kitchen island",
+  "category": "appliance",
+  "collision": "box",
+  "size": {
+   "width": 1.6,
+   "height": 0.92,
+   "depth": 0.9
+  },
+  "minSize": {
+   "width": 0.8,
+   "height": 0.46,
+   "depth": 0.45
+  },
+  "maxSize": {
+   "width": 3.2,
+   "height": 1.84,
+   "depth": 1.8
+  },
+  "slots": {
+   "front": {
+    "label": "Body",
+    "color": "#eeece6",
+    "roughness": 0.5,
+    "metalness": 0
+   },
+   "top": {
+    "label": "Worktop",
+    "color": "#5d5f5e",
+    "roughness": 0.4,
+    "metalness": 0
+   },
+   "plinth": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "size": [
+      0.9,
+      0.1,
+      0.86
+     ],
+     "slot": "plinth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.52,
+      0
+     ],
+     "size": [
+      0.96,
+      0.84,
+      0.92
+     ],
+     "slot": "front"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.97,
+      0
+     ],
+     "size": [
+      1,
+      0.06,
+      1
+     ],
+     "slot": "top"
+    }
+   ]
+  }
+ },
+ {
+  "id": "stove",
+  "name": "Stove",
+  "category": "appliance",
+  "collision": "box",
+  "size": {
+   "width": 0.6,
+   "height": 0.9,
+   "depth": 0.62
+  },
+  "minSize": {
+   "width": 0.3,
+   "height": 0.45,
+   "depth": 0.31
+  },
+  "maxSize": {
+   "width": 1.2,
+   "height": 1.8,
+   "depth": 1.24
+  },
+  "slots": {
+   "body": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   },
+   "hob": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.48,
+      0
+     ],
+     "size": [
+      1,
+      0.96,
+      0.98
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.98,
+      0
+     ],
+     "size": [
+      0.96,
+      0.03,
+      0.94
+     ],
+     "slot": "hob"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.45,
+      0.49
+     ],
+     "size": [
+      0.8,
+      0.4,
+      0.02
+     ],
+     "slot": "hob"
+    }
+   ]
+  }
+ },
+ {
+  "id": "bathtub",
+  "name": "Bathtub",
+  "category": "sanitary",
+  "collision": "box",
+  "size": {
+   "width": 1.7,
+   "height": 0.56,
+   "depth": 0.75
+  },
+  "minSize": {
+   "width": 0.85,
+   "height": 0.28,
+   "depth": 0.375
+  },
+  "maxSize": {
+   "width": 3.4,
+   "height": 1.12,
+   "depth": 1.5
+  },
+  "slots": {
+   "body": {
+    "label": "Body",
+    "color": "#eeece6",
+    "roughness": 0.5,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.12,
+      0
+     ],
+     "size": [
+      0.96,
+      0.24,
+      0.94
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.62,
+      -0.46
+     ],
+     "size": [
+      1,
+      0.76,
+      0.08
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.62,
+      0.46
+     ],
+     "size": [
+      1,
+      0.76,
+      0.08
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.47,
+      0.62,
+      0
+     ],
+     "size": [
+      0.06,
+      0.76,
+      0.9
+     ],
+     "slot": "body"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.47,
+      0.62,
+      0
+     ],
+     "size": [
+      0.06,
+      0.76,
+      0.9
+     ],
+     "slot": "body"
+    }
+   ]
+  }
+ },
+ {
+  "id": "pendant",
+  "name": "Pendant light",
+  "category": "lighting",
+  "collision": "box",
+  "size": {
+   "width": 0.5,
+   "height": 0.7,
+   "depth": 0.5
+  },
+  "minSize": {
+   "width": 0.25,
+   "height": 0.35,
+   "depth": 0.25
+  },
+  "maxSize": {
+   "width": 1,
+   "height": 1.4,
+   "depth": 1
+  },
+  "slots": {
+   "shade": {
+    "label": "Shade",
+    "color": "#2a2b2c",
+    "roughness": 0.5,
+    "metalness": 0.4
+   },
+   "cord": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      0.03,
+      0.6,
+      0.03
+     ],
+     "slot": "cord"
+    },
+    {
+     "shape": "cylinder",
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      1,
+      0.4,
+      1
+     ],
+     "slot": "shade"
+    }
+   ]
+  }
+ },
+ {
+  "id": "artwork",
+  "name": "Artwork",
+  "category": "decor",
+  "collision": "box",
+  "size": {
+   "width": 0.9,
+   "height": 0.65,
+   "depth": 0.035
+  },
+  "minSize": {
+   "width": 0.45,
+   "height": 0.325,
+   "depth": 0.0175
+  },
+  "maxSize": {
+   "width": 1.8,
+   "height": 1.3,
+   "depth": 0.07
+  },
+  "slots": {
+   "frame": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   },
+   "picture": {
+    "label": "Picture",
+    "color": "#c9b79a",
+    "roughness": 0.9,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      -0.05
+     ],
+     "size": [
+      1,
+      1,
+      0.9
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      0.42
+     ],
+     "size": [
+      0.9,
+      0.86,
+      0.16
+     ],
+     "slot": "picture"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mirror",
+  "name": "Mirror",
+  "category": "decor",
+  "collision": "box",
+  "size": {
+   "width": 0.6,
+   "height": 0.9,
+   "depth": 0.035
+  },
+  "minSize": {
+   "width": 0.3,
+   "height": 0.45,
+   "depth": 0.0175
+  },
+  "maxSize": {
+   "width": 1.2,
+   "height": 1.8,
+   "depth": 0.07
+  },
+  "slots": {
+   "frame": {
+    "label": "Metal",
+    "color": "#b9bcbd",
+    "roughness": 0.35,
+    "metalness": 0.9
+   },
+   "glass": {
+    "label": "Glass",
+    "color": "#dfe6e8",
+    "roughness": 0.03,
+    "metalness": 1
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      -0.05
+     ],
+     "size": [
+      1,
+      1,
+      0.9
+     ],
+     "slot": "frame"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      0.42
+     ],
+     "size": [
+      0.92,
+      0.94,
+      0.16
+     ],
+     "slot": "glass"
+    }
+   ]
+  }
+ },
+ {
+  "id": "curtains",
+  "name": "Curtains",
+  "category": "decor",
+  "collision": "none",
+  "size": {
+   "width": 1.8,
+   "height": 2.4,
+   "depth": 0.12
+  },
+  "minSize": {
+   "width": 0.5,
+   "height": 1,
+   "depth": 0.08
+  },
+  "maxSize": {
+   "width": 5,
+   "height": 4,
+   "depth": 0.2
+  },
+  "slots": {
+   "cloth": {
+    "label": "Linen",
+    "color": "#ece7dc",
+    "roughness": 0.95,
+    "metalness": 0
+   },
+   "rod": {
+    "label": "Legs",
+    "color": "#3a3430",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.985,
+      0
+     ],
+     "size": [
+      1,
+      0.015,
+      0.2
+     ],
+     "slot": "rod"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.46,
+      0.49,
+      -0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.4,
+      0.49,
+      0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.34,
+      0.49,
+      -0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.28,
+      0.49,
+      0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.28,
+      0.49,
+      -0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.34,
+      0.49,
+      0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.4,
+      0.49,
+      -0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.46,
+      0.49,
+      0.12
+     ],
+     "size": [
+      0.07,
+      0.97,
+      0.6
+     ],
+     "slot": "cloth"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wall-panel",
+  "name": "Wall panel",
+  "category": "panel",
+  "collision": "box",
+  "size": {
+   "width": 1.2,
+   "height": 2.4,
+   "depth": 0.03
+  },
+  "minSize": {
+   "width": 0.3,
+   "height": 0.5,
+   "depth": 0.02
+  },
+  "maxSize": {
+   "width": 3,
+   "height": 4,
+   "depth": 0.08
+  },
+  "slots": {
+   "panel": {
+    "label": "Wood",
+    "color": "#9c7550",
+    "roughness": 0.6,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      -0.25
+     ],
+     "size": [
+      1,
+      1,
+      0.5
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.4583333333333333,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.375,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.29166666666666663,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.20833333333333331,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.125,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -0.041666666666666685,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.04166666666666663,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.125,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.20833333333333337,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.29166666666666663,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.375,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0.45833333333333337,
+      0.5,
+      0.2
+     ],
+     "size": [
+      0.055,
+      1,
+      0.6
+     ],
+     "slot": "panel"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ceiling-panel",
+  "name": "False ceiling",
+  "category": "panel",
+  "collision": "box",
+  "size": {
+   "width": 3,
+   "height": 0.08,
+   "depth": 3
+  },
+  "minSize": {
+   "width": 0.8,
+   "height": 0.04,
+   "depth": 0.8
+  },
+  "maxSize": {
+   "width": 14,
+   "height": 0.3,
+   "depth": 14
+  },
+  "slots": {
+   "panel": {
+    "label": "Panel",
+    "color": "#f4f2ee",
+    "roughness": 0.9,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "slot": "panel"
+    }
+   ]
+  }
+ },
+ {
+  "id": "rug",
+  "name": "Rug",
+  "category": "decor",
+  "collision": "none",
+  "size": {
+   "width": 2.4,
+   "height": 0.012,
+   "depth": 1.7
+  },
+  "minSize": {
+   "width": 1.2,
+   "height": 0.006,
+   "depth": 0.85
+  },
+  "maxSize": {
+   "width": 4.8,
+   "height": 0.024,
+   "depth": 3.4
+  },
+  "slots": {
+   "pile": {
+    "label": "Pile",
+    "color": "#a99c86",
+    "roughness": 1,
+    "metalness": 0
+   }
+  },
+  "geometry": {
+   "kind": "parts",
+   "parts": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "slot": "pile"
+    }
+   ]
+  }
+ }
+]

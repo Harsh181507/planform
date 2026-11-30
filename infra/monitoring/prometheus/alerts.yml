@@ -1,0 +1,84 @@
+# Tested by alerts.test.yml: docker run --rm -v ./infra/monitoring/prometheus:/r --entrypoint promtool prom/prometheus:v3.5.0 test rules /r/alerts.test.yml
+groups:
+  - name: planform
+    rules:
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "The API does not answer" }
+      - alert: DependencyDown
+        expr: planform_dependency_up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.name }} does not answer" }
+      - alert: NoWorker
+        expr: planform_workers_online{queue="recon"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "No worker for plans and models is online" }
+      - alert: JobsWaiting
+        expr: planform_queue_oldest_seconds > 300
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: "A {{ $labels.queue }} job has waited more than 5 minutes" }
+      - alert: JobsFailing
+        expr: sum by (type) (increase(planform_jobs_finished_total{status="FAILED",code=~"WORKER_LOST|TIMEOUT|CRASHED|OUT_OF_MEMORY|ENGINE_UNAVAILABLE|UNKNOWN"}[15m])) >= 3
+        for: 0m
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.type }} jobs fail for reasons that are not the file" }
+      - alert: ServerErrors
+        expr: sum(rate(planform_http_request_seconds_count{status="5xx"}[5m])) / clamp_min(sum(rate(planform_http_request_seconds_count[5m])), 0.001) > 0.02
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "More than 2% of requests fail" }
+      - alert: SlowRequests
+        expr: histogram_quantile(0.95, sum by (le) (rate(planform_http_request_seconds_bucket{route!~".*(uploads|design|file|original)$"}[10m]))) > 1
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "One request in twenty takes more than a second" }
+      - alert: StorageLow
+        expr: planform_storage_bytes{part="free"} / on () planform_storage_bytes{part="total"} < 0.15
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "Less than 15% of the disk is free" }
+      - alert: StorageCritical
+        expr: planform_storage_bytes{part="free"} < 3e9
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "Less than 3 GB of disk is free. Uploads stop at 1 GB." }
+      - alert: RedisMemory
+        expr: planform_redis_memory_bytes / planform_redis_memory_limit_bytes > 0.8 and planform_redis_memory_limit_bytes > 0
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "Redis uses over 80% of its memory and refuses writes at 100%" }
+      - alert: HostMemory
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.08
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "Less than 8% of memory is available" }
+      - alert: HostCpu
+        expr: 1 - avg(rate(node_cpu_seconds_total{mode="idle"}[10m])) > 0.95
+        for: 30m
+        labels: { severity: warning }
+        annotations: { summary: "The processor has been full for half an hour" }
+      - alert: SignInsFailing
+        expr: sum(increase(planform_logins_total{outcome=~"refused|locked"}[10m])) > 100
+        for: 0m
+        labels: { severity: warning }
+        annotations: { summary: "Many failed sign-ins. Someone may be guessing passwords." }
+      - alert: BackupFailed
+        expr: planform_backup_ok == 0
+        for: 0m
+        labels: { severity: critical }
+        annotations: { summary: "The last backup failed" }
+      - alert: BackupOld
+        expr: time() - planform_backup_last_success_seconds > 93600
+        for: 10m
+        labels: { severity: critical }
+        annotations: { summary: "No successful backup for 26 hours" }
+      - alert: BackupMissing
+        expr: absent(planform_backup_last_success_seconds) and on () up{job="host"} == 1
+        for: 26h
+        labels: { severity: critical }
+        annotations: { summary: "No backup has ever succeeded" }

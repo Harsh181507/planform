@@ -1,0 +1,6 @@
+# Sends alerts to ALERT_WEBHOOK_URL. Add this file after the others: -f docker-compose.yml ... -f docker-compose.alerts.yml
+services:
+  grafana:
+    environment:
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:?set ALERT_WEBHOOK_URL in .env}
+    volumes: ["./infra/monitoring/alerts-webhook/contact.yml:/etc/grafana/provisioning/alerting/contact.yml:ro"]

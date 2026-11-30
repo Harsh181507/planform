@@ -1,0 +1,26 @@
+# The conditions are in prometheus/alerts.yml, where they are tested. This passes each one that fires on to the contact point.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: planform
+    folder: Planform
+    interval: 1m
+    rules:
+      - uid: planform-firing
+        title: Planform
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange: { from: 120, to: 0 }
+            datasourceUid: prometheus
+            model: { refId: A, expr: 'label_replace(ALERTS{alertstate="firing"}, "alert", "$1", "alertname", "(.*)")', instant: true }
+          - refId: B
+            datasourceUid: __expr__
+            model: { refId: B, type: threshold, expression: A, conditions: [{ evaluator: { type: gt, params: [0] } }] }
+        # Grafana uses the label alertname for its own rule, so the name travels as "alert".
+        # Nothing firing is the normal state.
+        noDataState: OK
+        execErrState: Alerting
+        for: 0s
+        labels: { source: planform }
+        annotations: { summary: '{{ index $labels "alert" }} {{ index $labels "name" }}{{ index $labels "queue" }}{{ index $labels "type" }}' }

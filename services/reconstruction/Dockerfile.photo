@@ -1,0 +1,25 @@
+# Photo worker: everything in the plan worker, plus the model engines. CPU build.
+# For a GPU build, pass --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu128 --build-arg TORCH=torch==2.11.0
+FROM python:3.12-slim-bookworm AS base
+ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
+ARG TORCH=torch==2.15.0
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libgomp1 libglib2.0-0 libx11-6 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+RUN pip install --index-url ${TORCH_INDEX} ${TORCH} torchvision
+RUN pip install "transformers>=5.24,<6" "pycolmap==4.2.1" "open3d-cpu==0.20.0" "scipy>=1.15,<2"
+# Open3D needs EGL even without a display.
+RUN apt-get update && apt-get install -y --no-install-recommends libegl1 libusb-1.0-0 && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml ./
+COPY planform_recon ./planform_recon
+COPY schema ./schema
+RUN pip install . && useradd --system --uid 10001 planform
+
+FROM base AS test
+RUN pip install ".[dev]"
+COPY tests ./tests
+CMD ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/photo"]
+
+FROM base AS runtime
+USER 10001
+CMD ["python", "-m", "planform_recon.worker"]

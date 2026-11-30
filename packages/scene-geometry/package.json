@@ -1,0 +1,10 @@
+{
+  "name": "@planform/scene-geometry", "version": "0.1.0", "private": true,
+  "main": "dist/index.js", "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json", "typecheck": "tsc --noEmit", "test": "node --test test/geometry.test.js",
+    "catalog:export": "node dist/export-catalog.js ../../services/reconstruction/planform_recon/data/catalog.json"
+  },
+  "dependencies": { "@planform/scene-schema": "*" },
+  "devDependencies": { "typescript": "~5.9.3", "@types/node": "^22" }
+}

@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/*
+ * Drafting studio at night. Trace is the buff of tracing paper and marks the one thing to do next.
+ * Pencil is non-photo blue and marks measurements and links. Nothing else is coloured except state.
+ */
+@theme {
+  --color-*: initial;
+  --color-board: #14191b;
+  --color-panel: #1a2123;
+  --color-raised: #232c2f;
+  --color-line: #333e41;
+  --color-line-strong: #4b595d;
+  --color-text: #ebe8df;
+  --color-muted: #a3adad;
+  --color-trace: #e4cb8c;
+  --color-trace-hi: #f0dcaa;
+  --color-pencil: #93bfd3;
+  --color-good: #93c79f;
+  --color-bad: #ee9a84;
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { background: var(--color-board); color: var(--color-text); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.12; font-weight: 500; font-stretch: 108%; letter-spacing: -0.012em; }
+  :focus-visible { outline: 2px solid var(--color-pencil); outline-offset: 2px; }
+  button:not(:disabled), [role='button'] { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

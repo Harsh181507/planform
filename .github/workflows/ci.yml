@@ -1,0 +1,26 @@
+# Runs infra/scripts/ci.sh. Any other CI can do the same: the script needs bash, Node 22 and Docker.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { part: [static, unit, worker, browser, ops] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: node infra/scripts/init-env.mjs
+      - if: matrix.part == 'browser'
+        run: cd e2e && npx playwright install --with-deps chromium
+      - run: bash infra/scripts/ci.sh ${{ matrix.part }}
+      - if: failure() && matrix.part == 'browser'
+        uses: actions/upload-artifact@v4
+        with: { name: browser, path: e2e/test-results }

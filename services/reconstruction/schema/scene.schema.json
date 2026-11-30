@@ -1,0 +1,1867 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "FLOOR_PLAN",
+            "ROOM_PHOTOS"
+          ]
+        },
+        "displayUnits": {
+          "type": "string",
+          "enum": [
+            "m",
+            "ft-in"
+          ]
+        },
+        "scaleStatus": {
+          "type": "string",
+          "enum": [
+            "unscaled",
+            "approximate",
+            "metric"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "planOrigin": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "planScale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "projectId",
+        "name",
+        "sourceType",
+        "displayUnits",
+        "scaleStatus",
+        "confidence",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "properties": {
+        "up": {
+          "type": "string",
+          "const": "Y"
+        },
+        "handedness": {
+          "type": "string",
+          "const": "right"
+        },
+        "unit": {
+          "type": "string",
+          "const": "meter"
+        }
+      },
+      "required": [
+        "up",
+        "handedness",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "pointA": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "pointB": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "distanceMeters": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "metersPerPixel": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "assetId",
+          "pointA",
+          "pointB",
+          "distanceMeters",
+          "metersPerPixel"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "levels": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lvl_[0-9a-z]{16,32}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "elevation": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "height": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "elevation",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rooms": {
+      "maxItems": 2000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^room_[0-9a-z]{16,32}$"
+          },
+          "layer": {
+            "type": "string",
+            "const": "structural"
+          },
+          "levelId": {
+            "type": "string",
+            "pattern": "^lvl_[0-9a-z]{16,32}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "living",
+              "bedroom",
+              "kitchen",
+              "bathroom",
+              "dining",
+              "office",
+              "hall",
+              "storage",
+              "balcony",
+              "garage",
+              "other",
+              "unknown"
+            ]
+          },
+          "boundary": {
+            "minItems": 3,
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "wallIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^wall_[0-9a-z]{16,32}$"
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "plan-cv",
+                  "plan-cad",
+                  "photo-single",
+                  "photo-multi",
+                  "user",
+                  "design-ai",
+                  "template"
+                ]
+              },
+              "assetId": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confirmed": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "origin",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "layer",
+          "levelId",
+          "name",
+          "category",
+          "boundary",
+          "wallIds",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "walls": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^wall_[0-9a-z]{16,32}$"
+          },
+          "layer": {
+            "type": "string",
+            "const": "structural"
+          },
+          "levelId": {
+            "type": "string",
+            "pattern": "^lvl_[0-9a-z]{16,32}$"
+          },
+          "start": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "end": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "thickness": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "height": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "baseElevation": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "materials": {
+            "type": "object",
+            "properties": {
+              "left": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^mat_[0-9a-z]{16,32}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "right": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^mat_[0-9a-z]{16,32}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "left",
+              "right"
+            ],
+            "additionalProperties": false
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "plan-cv",
+                  "plan-cad",
+                  "photo-single",
+                  "photo-multi",
+                  "user",
+                  "design-ai",
+                  "template"
+                ]
+              },
+              "assetId": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confirmed": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "origin",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "layer",
+          "levelId",
+          "start",
+          "end",
+          "thickness",
+          "height",
+          "baseElevation",
+          "materials",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "openings": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^open_[0-9a-z]{16,32}$"
+          },
+          "layer": {
+            "type": "string",
+            "const": "structural"
+          },
+          "wallId": {
+            "type": "string",
+            "pattern": "^wall_[0-9a-z]{16,32}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "door",
+              "window",
+              "void"
+            ]
+          },
+          "offset": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "width": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "height": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "sillHeight": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "swing": {
+            "default": "unknown",
+            "type": "string",
+            "enum": [
+              "left-in",
+              "left-out",
+              "right-in",
+              "right-out",
+              "double",
+              "sliding",
+              "none",
+              "unknown"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "plan-cv",
+                  "plan-cad",
+                  "photo-single",
+                  "photo-multi",
+                  "user",
+                  "design-ai",
+                  "template"
+                ]
+              },
+              "assetId": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confirmed": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "origin",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "layer",
+          "wallId",
+          "kind",
+          "offset",
+          "width",
+          "height",
+          "sillHeight",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "slabs": {
+      "maxItems": 5000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^slab_[0-9a-z]{16,32}$"
+          },
+          "layer": {
+            "type": "string",
+            "const": "structural"
+          },
+          "levelId": {
+            "type": "string",
+            "pattern": "^lvl_[0-9a-z]{16,32}$"
+          },
+          "roomId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^room_[0-9a-z]{16,32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "floor",
+              "ceiling"
+            ]
+          },
+          "polygon": {
+            "minItems": 3,
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "elevation": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "thickness": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "materialId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^mat_[0-9a-z]{16,32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "plan-cv",
+                  "plan-cad",
+                  "photo-single",
+                  "photo-multi",
+                  "user",
+                  "design-ai",
+                  "template"
+                ]
+              },
+              "assetId": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confirmed": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "origin",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "layer",
+          "levelId",
+          "roomId",
+          "kind",
+          "polygon",
+          "elevation",
+          "thickness",
+          "materialId",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stairs": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^stair_[0-9a-z]{16,32}$"
+          },
+          "layer": {
+            "type": "string",
+            "const": "structural"
+          },
+          "fromLevelId": {
+            "type": "string",
+            "pattern": "^lvl_[0-9a-z]{16,32}$"
+          },
+          "toLevelId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^lvl_[0-9a-z]{16,32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "footprint": {
+            "minItems": 3,
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                {
+                  "type": "number",
+                  "minimum": -2000,
+                  "maximum": 2000
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "direction": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              },
+              {
+                "type": "number",
+                "minimum": -2000,
+                "maximum": 2000
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "totalRise": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "calibrated",
+                  "user",
+                  "estimated",
+                  "default"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "value",
+              "source",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "stepCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "plan-cv",
+                  "plan-cad",
+                  "photo-single",
+                  "photo-multi",
+                  "user",
+                  "design-ai",
+                  "template"
+                ]
+              },
+              "assetId": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confirmed": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "origin",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "layer",
+          "fromLevelId",
+          "toLevelId",
+          "footprint",
+          "direction",
+          "totalRise",
+          "stepCount",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "objects": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^obj_[0-9a-z]{16,32}$"
+          },
+          "layer": {
+            "type": "string",
+            "const": "decorative"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "seating",
+              "bed",
+              "table",
+              "storage",
+              "lighting",
+              "appliance",
+              "sanitary",
+              "decor",
+              "plant",
+              "panel",
+              "other"
+            ]
+          },
+          "levelId": {
+            "type": "string",
+            "pattern": "^lvl_[0-9a-z]{16,32}$"
+          },
+          "roomId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^room_[0-9a-z]{16,32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transform": {
+            "type": "object",
+            "properties": {
+              "position": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotation": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "scale": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "position",
+              "rotation",
+              "scale"
+            ],
+            "additionalProperties": false
+          },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2000
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "measured",
+                      "calibrated",
+                      "user",
+                      "estimated",
+                      "default"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "height": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2000
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "measured",
+                      "calibrated",
+                      "user",
+                      "estimated",
+                      "default"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "depth": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2000
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "measured",
+                      "calibrated",
+                      "user",
+                      "estimated",
+                      "default"
+                    ]
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "source",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "width",
+              "height",
+              "depth"
+            ],
+            "additionalProperties": false
+          },
+          "catalogItemId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meshId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^mesh_[0-9a-z]{16,32}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "materials": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^mat_[0-9a-z]{16,32}$"
+            }
+          },
+          "collision": {
+            "type": "string",
+            "enum": [
+              "box",
+              "none"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "plan-cv",
+                  "plan-cad",
+                  "photo-single",
+                  "photo-multi",
+                  "user",
+                  "design-ai",
+                  "template"
+                ]
+              },
+              "assetId": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confirmed": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "origin",
+              "confidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "layer",
+          "name",
+          "category",
+          "levelId",
+          "roomId",
+          "transform",
+          "dimensions",
+          "catalogItemId",
+          "meshId",
+          "materials",
+          "collision",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "materials": {
+      "maxItems": 2000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^mat_[0-9a-z]{16,32}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "baseColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "metalness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "roughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "emissive": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maps": {
+            "type": "object",
+            "properties": {
+              "baseColor": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^tex_[0-9a-z]{16,32}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "normal": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^tex_[0-9a-z]{16,32}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "roughness": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^tex_[0-9a-z]{16,32}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ao": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^tex_[0-9a-z]{16,32}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "baseColor",
+              "normal",
+              "roughness",
+              "ao"
+            ],
+            "additionalProperties": false
+          },
+          "tileSize": {
+            "anyOf": [
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pattern": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "planks",
+                  "marble",
+                  "tile",
+                  "brick",
+                  "concrete",
+                  "terrazzo",
+                  "fabric"
+                ]
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "kind",
+              "accent",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "baseColor",
+          "metalness",
+          "roughness",
+          "opacity",
+          "emissive",
+          "maps",
+          "tileSize"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "textures": {
+      "maxItems": 2000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^tex_[0-9a-z]{16,32}$"
+          },
+          "assetId": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "colorSpace": {
+            "type": "string",
+            "enum": [
+              "srgb",
+              "linear"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "library",
+              "upload",
+              "ai-generated",
+              "projected"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "assetId",
+          "colorSpace",
+          "origin"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lights": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^light_[0-9a-z]{16,32}$"
+          },
+          "layer": {
+            "type": "string",
+            "const": "decorative"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sun",
+              "ambient",
+              "point",
+              "spot",
+              "area"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200000
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -2000,
+                    "maximum": 2000
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "castShadow": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "layer",
+          "name",
+          "kind",
+          "color",
+          "intensity",
+          "position",
+          "target",
+          "castShadow"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "meshes": {
+      "maxItems": 5000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^mesh_[0-9a-z]{16,32}$"
+          },
+          "assetId": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "glb",
+              "gltf"
+            ]
+          },
+          "node": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "triangles": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "assetId",
+          "format",
+          "node",
+          "triangles"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "metadata",
+    "coordinateSystem",
+    "calibration",
+    "levels",
+    "rooms",
+    "walls",
+    "openings",
+    "slabs",
+    "stairs",
+    "objects",
+    "materials",
+    "textures",
+    "lights",
+    "meshes"
+  ],
+  "additionalProperties": false
+}

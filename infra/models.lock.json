@@ -1,0 +1,107 @@
+{
+  "depth": {
+    "repo": "depth-anything/Depth-Anything-V2-Small-hf",
+    "license": "Apache-2.0",
+    "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 950
+      },
+      {
+        "name": "model.safetensors",
+        "size": 99173660,
+        "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 775
+      }
+    ]
+  },
+  "depth-metric": {
+    "repo": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+    "license": "UNSTATED",
+    "optional": true,
+    "revision": "8078d68a9c75a972131914f6afd0c1723be0da7f",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1063
+      },
+      {
+        "name": "model.safetensors",
+        "size": 99173660,
+        "sha256": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 437
+      }
+    ]
+  },
+  "sam2": {
+    "repo": "facebook/sam2.1-hiera-tiny",
+    "license": "Apache-2.0",
+    "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 5695
+      },
+      {
+        "name": "model.safetensors",
+        "size": 155908064,
+        "sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 683
+      },
+      {
+        "name": "processor_config.json",
+        "size": 95
+      },
+      {
+        "name": "video_preprocessor_config.json",
+        "size": 705
+      }
+    ]
+  },
+  "detector": {
+    "repo": "IDEA-Research/grounding-dino-tiny",
+    "license": "Apache-2.0",
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "files": [
+      {
+        "name": "config.json",
+        "size": 1644
+      },
+      {
+        "name": "model.safetensors",
+        "size": 689359096,
+        "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size": 457
+      },
+      {
+        "name": "special_tokens_map.json",
+        "size": 125
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 711396
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 1237
+      },
+      {
+        "name": "vocab.txt",
+        "size": 231508
+      }
+    ]
+  }
+}

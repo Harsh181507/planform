@@ -1,0 +1,31 @@
+# docker compose -f docker-compose.yml -f docker-compose.production.yml up -d
+services:
+  nginx:
+    ports: !override ["80:8080", "443:8443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      # Leaves nginx's own $variables alone.
+      NGINX_ENVSUBST_FILTER: ^DOMAIN$
+    volumes: !override
+      - ./infra/nginx/common:/etc/nginx/planform:ro
+      - ./infra/nginx/production.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./infra/nginx/certs:/etc/nginx/certs:ro
+      - acme:/var/www/acme:ro
+
+  api:
+    environment:
+      WEB_ORIGINS: https://${DOMAIN}
+      COOKIE_SECURE: "true"
+
+  certbot:
+    image: certbot/certbot:v4.2.0
+    profiles: [tls]
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - acme:/var/www/acme
+      - ./infra/nginx/certs:/certs
+    networks: [edge]
+
+volumes:
+  acme:
+  letsencrypt:

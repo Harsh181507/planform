@@ -1,0 +1,135 @@
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - name: api down
+    interval: 1m
+    input_series:
+      - series: 'up{job="api"}'
+        values: '1 1 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ApiDown
+        exp_alerts: 
+          - exp_labels: {"job":"api","severity":"critical"}
+            exp_annotations: { summary: "The API does not answer" }
+  - name: api restarts briefly
+    interval: 1m
+    input_series:
+      - series: 'up{job="api"}'
+        values: '1 0 1 1 1'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ApiDown
+        exp_alerts: []
+  - name: mongo down
+    interval: 1m
+    input_series:
+      - series: 'planform_dependency_up{name="mongo"}'
+        values: '1 0 0 0'
+      - series: 'planform_dependency_up{name="redis"}'
+        values: '1 1 1 1'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: DependencyDown
+        exp_alerts: 
+          - exp_labels: {"name":"mongo","severity":"critical"}
+            exp_annotations: { summary: "mongo does not answer" }
+  - name: no worker
+    interval: 1m
+    input_series:
+      - series: 'planform_workers_online{queue="recon"}'
+        values: '1 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: NoWorker
+        exp_alerts: 
+          - exp_labels: {"queue":"recon","severity":"critical"}
+            exp_annotations: { summary: "No worker for plans and models is online" }
+  - name: no photo worker is a choice
+    interval: 1m
+    input_series:
+      - series: 'planform_workers_online{queue="photo"}'
+        values: '0 0 0 0 0'
+      - series: 'planform_workers_online{queue="recon"}'
+        values: '1 1 1 1 1'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: NoWorker
+        exp_alerts: []
+  - name: bad files are not our failure
+    interval: 1m
+    input_series:
+      - series: 'planform_jobs_finished_total{type="VECTORIZE_PLAN",status="FAILED",code="NO_WALLS"}'
+        values: '0+5x20'
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: JobsFailing
+        exp_alerts: []
+  - name: lost workers are
+    interval: 1m
+    input_series:
+      - series: 'planform_jobs_finished_total{type="VECTORIZE_PLAN",status="FAILED",code="WORKER_LOST"}'
+        values: '0+1x20'
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: JobsFailing
+        exp_alerts: 
+          - exp_labels: {"type":"VECTORIZE_PLAN","severity":"warning"}
+            exp_annotations: { summary: "VECTORIZE_PLAN jobs fail for reasons that are not the file" }
+  - name: errors
+    interval: 1m
+    input_series:
+      - series: 'planform_http_request_seconds_count{status="5xx"}'
+        values: '0+6x20'
+      - series: 'planform_http_request_seconds_count{status="2xx"}'
+        values: '0+60x20'
+    alert_rule_test:
+      - eval_time: 15m
+        alertname: ServerErrors
+        exp_alerts: 
+          - exp_labels: {"severity":"warning"}
+            exp_annotations: { summary: "More than 2% of requests fail" }
+  - name: disk
+    interval: 1m
+    input_series:
+      - series: 'planform_storage_bytes{part="free"}'
+        values: '10e9x20'
+      - series: 'planform_storage_bytes{part="total"}'
+        values: '100e9x20'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: StorageLow
+        exp_alerts: 
+          - exp_labels: {"severity":"warning"}
+            exp_annotations: { summary: "Less than 15% of the disk is free" }
+  - name: backup old
+    interval: 1m
+    input_series:
+      - series: 'planform_backup_last_success_seconds'
+        values: '0x2000'
+    alert_rule_test:
+      - eval_time: 27h
+        alertname: BackupOld
+        exp_alerts: 
+          - exp_labels: {"severity":"critical"}
+            exp_annotations: { summary: "No successful backup for 26 hours" }
+  - name: backup fresh
+    interval: 1m
+    input_series:
+      - series: 'planform_backup_last_success_seconds'
+        values: '0+60x2000'
+    alert_rule_test:
+      - eval_time: 27h
+        alertname: BackupOld
+        exp_alerts: []
+  - name: backup failed
+    interval: 1m
+    input_series:
+      - series: 'planform_backup_ok'
+        values: '1 0'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: BackupFailed
+        exp_alerts: 
+          - exp_labels: {"severity":"critical"}
+            exp_annotations: { summary: "The last backup failed" }

@@ -1,0 +1,18 @@
+{
+  "name": "planform",
+  "private": true,
+  "version": "0.1.0",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["packages/*", "apps/*", "e2e"],
+  "scripts": {
+    "build:packages": "npm run build -w @planform/scene-schema -w @planform/scene-geometry -w @planform/contracts -w @planform/plan-geometry -w @planform/design-engine",
+    "build": "npm run build:packages && npm run build -w @planform/api -w @planform/web",
+    "test": "npm run build:packages && npm test -w @planform/scene-schema -w @planform/scene-geometry -w @planform/plan-geometry -w @planform/design-engine -w @planform/api",
+    "test:e2e": "npm test -w @planform/e2e",
+    "typecheck": "npm run build:packages && npm run typecheck -w @planform/api -w @planform/web",
+    "dev:api": "npm run dev -w @planform/api",
+    "dev:web": "npm run dev -w @planform/web",
+    "schema:export": "npm run build -w @planform/scene-schema && npm run schema:export -w @planform/scene-schema",
+    "catalog:export": "npm run build:packages && npm run catalog:export -w @planform/scene-geometry"
+  }
+}

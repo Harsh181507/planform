@@ -1,0 +1,7 @@
+{
+  "name": "@planform/plan-geometry", "version": "0.1.0", "private": true,
+  "main": "dist/index.js", "types": "dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc --noEmit", "test": "node --test test/plan.test.js test/edit.test.js test/carry.test.js test/photo.test.js" },
+  "dependencies": { "@planform/contracts": "*", "@planform/scene-geometry": "*", "@planform/scene-schema": "*" },
+  "devDependencies": { "typescript": "~5.9.3" }
+}

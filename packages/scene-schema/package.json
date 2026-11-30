@@ -1,0 +1,11 @@
+{
+  "name": "@planform/scene-schema", "version": "0.1.0", "private": true,
+  "main": "dist/index.js", "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json", "typecheck": "tsc --noEmit",
+    "test": "node --test test/scene.test.js test/apply.test.js",
+    "schema:export": "node dist/export-json-schema.js ../../services/reconstruction/schema/scene.schema.json"
+  },
+  "dependencies": { "zod": "^4.1.0" },
+  "devDependencies": { "typescript": "~5.9.3", "@types/node": "^22" }
+}
