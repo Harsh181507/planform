@@ -152,7 +152,7 @@ Recovery drills: 5 pass. The photo worker's own tests were last run in Phase 4.
 | Hardening: headers, connection limits, read-only containers, disk guard | Done |
 | Deploy with backup and going back, certificate renewal | Written. Going back tested with a stand-in, the rest not on a server. |
 | Load test | Done, on the development PC |
-| CI | Script run locally, workflow not run on GitHub |
+| CI | All five jobs pass on GitHub, Ubuntu 24.04 |
 
 ### Verified on 2026-11-29
 
