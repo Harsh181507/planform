@@ -259,7 +259,7 @@ services:
     image: mongo:8.0
     # Reads every stored file and writes the result, whoever owns them.
     user: "0:0"
-    cap_add: [DAC_OVERRIDE]
+    cap_add: [DAC_OVERRIDE, CHOWN]
     entrypoint: [bash, /scripts/backup-loop.sh]
     environment:
       MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}

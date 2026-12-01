@@ -5,7 +5,8 @@ dist/
 .env.*
 !.env.example
 /storage/
-/backups/
+/backups/*
+!/backups/.gitkeep
 *.tsbuildinfo
 __pycache__/
 .venv/

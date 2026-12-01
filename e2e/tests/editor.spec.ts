@@ -45,7 +45,7 @@ async function goTo(page: Page, x: number, z: number) {
   const [x0, z0, w, h] = (await map.getAttribute('data-box'))!.split(',').map(Number) as [number, number, number, number];
   const k = Math.min(r.width / w, r.height / h);
   await page.mouse.click(r.x + (r.width - w * k) / 2 + (x - x0) * k, r.y + (r.height - h * k) / 2 + (z - z0) * k);
-  await expect.poll(async () => Math.hypot((await position(page))[0] - x, (await position(page))[1] - z)).toBeLessThan(0.25);
+  await expect.poll(async () => Math.hypot((await position(page))[0] - x, (await position(page))[1] - z), { timeout: 25_000 }).toBeLessThan(0.25);
 }
 async function hold(page: Page, key: string, ms: number) {
   await page.keyboard.down(key);
@@ -65,7 +65,11 @@ const look = (page: Page) => page.getByTestId('viewport').locator('canvas').eval
 });
 const difference = (a: number[], b: number[]) => a.reduce((n, v, i) => n + (Math.abs(v - b[i]!) > 12 ? 1 : 0), 0) / a.length;
 
+/** CI draws 3D without a graphics card, a few frames a second, and a step per frame is limited. */
+const SLOW = process.env.CI ? 6 : 1;
+
 test('the walkthrough stops at walls, slides along them and goes through doors', async ({ page }) => {
+  test.setTimeout(60_000 * Math.min(4, SLOW));
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await openEditor(page);
@@ -73,27 +77,27 @@ test('the walkthrough stops at walls, slides along them and goes through doors',
 
   // Facing up the plan at first, so S walks down it. Beside the front door there is only wall.
   await goTo(page, 4.2, 6);
-  const [x1, z1] = await hold(page, 's', 2500);
+  const [x1, z1] = await hold(page, 's', 2500 * SLOW);
   expect(Math.abs(x1 - 4.2)).toBeLessThan(0.15);
   expect(z1).toBeGreaterThan(6.5);
   expect(z1).toBeLessThanOrEqual(7.2 - 0.12 - RADIUS + 0.02);
 
   // Pushing into the wall and sideways slides along it.
   await page.keyboard.down('s');
-  const [x2, z2] = await hold(page, 'a', 700);
+  const [x2, z2] = await hold(page, 'a', 700 * SLOW);
   await page.keyboard.up('s');
   expect(x2).toBeLessThan(x1 - 0.5);
   expect(z2).toBeLessThanOrEqual(7.2 - 0.12 - RADIUS + 0.02);
 
   // Through the front door and out.
   await goTo(page, 5.6, 6);
-  const [, z3] = await hold(page, 's', 2500);
+  const [, z3] = await hold(page, 's', 2500 * SLOW);
   expect(z3).toBeGreaterThan(8);
 
   // Nor does running get through the top wall from the bedroom.
   await goTo(page, 8.3, 2.5);
   await page.keyboard.down('Shift');
-  const [, z4] = await hold(page, 'w', 2500);
+  const [, z4] = await hold(page, 'w', 2500 * SLOW);
   await page.keyboard.up('Shift');
   expect(z4).toBeGreaterThanOrEqual(0.12 + RADIUS - 0.02);
   expect(errors).toEqual([]);

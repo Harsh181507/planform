@@ -57,6 +57,8 @@ if [ -z "$ext" ]; then gzip -t "$work/mongo.archive.gz" 2>/dev/null || true; tar
 printf '{"createdAt":"%s","encrypted":%s,"before":%s,"after":%s}\n' "$stamp" "$([ -n "$ext" ] && echo true || echo false)" "$before" "$after" > "$work/manifest.json"
 (cd "$work" && sha256sum mongo.archive.gz$ext storage.tar$ext manifest.json > SHA256SUMS)
 bytes="$(du -sb "$work" | cut -f1)"
+# The same owner as the folder, so whoever runs this server can copy and restore it without root.
+chown -R --reference=/backups "$work" 2>/dev/null || true
 mv "$work" "/backups/$stamp"
 # Keep at least the newest three, however old they are.
 ls -1d /backups/20*Z 2>/dev/null | sort -r | tail -n +4 | while read -r d; do

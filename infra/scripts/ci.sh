@@ -50,7 +50,7 @@ if on browser || on ops; then
   [ -f .env ] || node infra/scripts/init-env.mjs
   docker compose build -q
   # The browser tests register more people in an hour than one address may. Put back at the end.
-  RATE_LIMIT_FACTOR=20 docker compose up -d --wait
+  RATE_LIMIT_FACTOR=20 docker compose up -d --wait --quiet-pull
   port="$(sed -n 's/^HTTP_PORT=//p' .env | tr -d '\r')"
 fi
 if on browser; then

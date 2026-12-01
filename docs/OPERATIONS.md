@@ -70,7 +70,7 @@ One worker container did 90 short jobs in 69 s. A CPU profile at the limit shows
 
 ## CI
 
-`bash infra/scripts/ci.sh [static|unit|worker|browser|ops|all]`. `.github/workflows/ci.yml` calls the same script, and has not been run on GitHub.
+`bash infra/scripts/ci.sh [static|unit|worker|browser|ops|all]`. `.github/workflows/ci.yml` calls the same script on every push.
 
 ## Never run
 

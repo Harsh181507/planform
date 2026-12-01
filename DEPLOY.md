@@ -67,7 +67,7 @@ When it ends, open https://your-domain.com and create an account.
    30 3 * * *   rsync -a /srv/planform/backups/ you@another-machine:planform-backups/
    ```
 
-3. Try a restore once: `sudo apt-get install -y nodejs && node infra/scripts/restore-drill.mjs`. It uses a temporary copy and leaves the site alone. The backups belong to root, so use `sudo` if it cannot read them.
+3. Try a restore once: `sudo apt-get install -y nodejs && node infra/scripts/restore-drill.mjs`. It uses a temporary copy and leaves the site alone.
 
 ## Everyday
 
@@ -77,7 +77,7 @@ When it ends, open https://your-domain.com and create an account.
 | Is it running | `docker compose -f docker-compose.yml -f docker-compose.production.yml --profile ops ps` |
 | Logs | `docker compose logs --tail 100 api` (or `recon-worker`, `nginx`, `web`) |
 | Backup now | `bash infra/scripts/backup.sh` |
-| Restore | `sudo bash infra/scripts/restore.sh backups/<name> --yes` |
+| Restore | `bash infra/scripts/restore.sh backups/<name> --yes` |
 | Forgotten password | `docker compose exec api node dist/cli.js reset-password person@example.com` |
 | Monitoring | `ssh -L 3300:127.0.0.1:3300 you@server`, then http://localhost:3300 |
 
@@ -93,4 +93,4 @@ When it ends, open https://your-domain.com and create an account.
 | Files stay on "Waiting for a worker" | `docker compose logs --tail 50 recon-worker` |
 | `This request did not come from the app` | Open exactly https://your-domain.com, as given to setup.sh. |
 
-More in [docs/OPERATIONS.md](docs/OPERATIONS.md). These scripts have been tested on a development PC, and the production web server setup with a test certificate. **This exact procedure has not been run on a rented VPS yet**: if a step fails, the output of that step says most.
+More in [docs/OPERATIONS.md](docs/OPERATIONS.md). These scripts have been tested on a development PC, and the production web server setup with a test certificate. The whole system also builds, starts, recovers and restores on GitHub's Ubuntu 24.04 machines. **The HTTPS steps have not been run on a rented VPS yet**: if a step fails, the output of that step says most.
