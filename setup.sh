@@ -48,7 +48,7 @@ fi
 if [ "$mode" = local ]; then
   profiles=(); [ -z "$photos" ] || profiles=(--profile photo)
   docker compose "${profiles[@]+"${profiles[@]}"}" up -d --build --wait
-  echo; echo "Ready: http://localhost:$(get HTTP_PORT)   Stop it with: docker compose --profile photo down"
+  echo; echo "Ready: http://localhost:${HTTP_PORT:-$(get HTTP_PORT)}   Stop it with: docker compose --profile photo down"
   exit 0
 fi
 
