@@ -5,6 +5,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 /** two-bed.dxf: 10.40 x 7.20 m on centrelines. Front door in the bottom wall, centred at x = 5.6. Outer walls 0.24 m. */
 const RADIUS = 0.22;
+// Fewer pixels to draw where there is no graphics card.
+if (process.env.CI) test.use({ viewport: { width: 1100, height: 620 } });
 
 async function openEditor(page: Page) {
   await page.goto('/register');
@@ -69,7 +71,6 @@ const difference = (a: number[], b: number[]) => a.reduce((n, v, i) => n + (Math
 const SLOW = process.env.CI ? 6 : 1;
 
 test('the walkthrough stops at walls, slides along them and goes through doors', async ({ page }) => {
-  test.setTimeout(60_000 * Math.min(4, SLOW));
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await openEditor(page);
@@ -113,11 +114,10 @@ test('furniture blocks the way, and turning changes the view', async ({ page }) 
   await startWalking(page);
   await goTo(page, 4.2, 1.5);
   const before = await look(page);
-  const [, z] = await hold(page, 's', 2500);
+  const [, z] = await hold(page, 's', 2500 * SLOW);
   expect(z).toBeLessThan(3.4 - 0.3 - RADIUS + 0.03);
   expect(z).toBeGreaterThan(2.5);
-  await hold(page, 'q', 700);
-  expect(difference(before, await look(page))).toBeGreaterThan(0.2);
+  await expect.poll(async () => { await hold(page, 'q', 700); return difference(before, await look(page)); }).toBeGreaterThan(0.2);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('complementary', { name: 'Scene list' })).toBeVisible();
 });

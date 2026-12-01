@@ -22,5 +22,5 @@ jobs:
         run: cd e2e && npx playwright install --with-deps chromium
       - run: bash infra/scripts/ci.sh ${{ matrix.part }}
       - if: failure() && matrix.part == 'browser'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with: { name: browser, path: e2e/test-results }
